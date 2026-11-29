@@ -1,4 +1,3 @@
-// taking array input from user
 #include<iostream>
 #include<fstream>
 using namespace std;
