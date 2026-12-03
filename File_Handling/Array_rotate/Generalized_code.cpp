@@ -9,7 +9,13 @@ int main(){
     cout << array[i] << " ";
   cout << "How many times to rotate the array: ";
   cin >> k;
-  for(int i{}; i < size-1; ++i){
-    
-  
+  while(k--){
+    int temp {array[0]};
+    for(int i {}; i < size-1; ++i)
+      array[i] = array[i+1];
+    }
+  cout << "Array contents: ";
+  for(int i{}, i < size; ++i)
+    cout << array[i] << " ";
+  return 0;
 }
