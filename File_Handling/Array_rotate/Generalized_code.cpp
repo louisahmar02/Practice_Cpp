@@ -10,7 +10,7 @@ void print(const int *array, const int size)
 int main()
 {
     int k{};
-    int size{10};
+    int size{};
     cout << "Enter the array size: ";
     cin >> size;
     int *array = new int[size];
