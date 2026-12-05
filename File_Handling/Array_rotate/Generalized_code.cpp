@@ -10,8 +10,14 @@ void print(const int *array, const int size)
 int main()
 {
     int k{};
-    const int size{10};
-    int array[10]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+    int size{10};
+    cout << "Enter the array size: ";
+    cin >> size;
+    int *array = new int[size];
+    cout << "Please enter the array elements: ";
+    for (int i{}; i < size; ++i)
+        cin >> array[i];
+
     print(array, size);
     cout << "\nHow many times to rotate the array: ";
     cin >> k;
@@ -21,6 +27,7 @@ int main()
     
     rotate(array, size, k);
     print( array, size);
+    delete[] array;
     return 0;
 }
 void rotate(int *array, const int size, int k){
