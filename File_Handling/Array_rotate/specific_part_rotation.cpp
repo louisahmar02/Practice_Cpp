@@ -17,6 +17,7 @@ cin >> start >> end;
     for(int i {start}; i < end-1; ++i)
       array[i] = array[i+1];
     }
+  // array[size-1] = temp;
   array[size-1] = temp;
   cout << "Array contents: ";
   for(int i{}, i < size; ++i)
