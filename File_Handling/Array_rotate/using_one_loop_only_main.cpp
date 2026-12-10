@@ -1,6 +1,14 @@
 #include <iostream>
 using namespace std;
 
+void print(const int *array, const int size)
+{
+    cout << "Array contents: ";
+    for (int i{}; i < size; ++i)
+        cout << array[i] << " ";
+    cout << endl;
+}
+
 int main()
 {
     int k{};
@@ -15,10 +23,7 @@ int main()
     for (int i{}; i < size; ++i)
         cin >> array[i];
 
-    cout << "Array contents: ";
-    for (int i{}; i < size; ++i)
-        cout << array[i] << " ";
-    cout << endl;
+    print(array, size);
 
     cout << "How many times to rotate the array (left): ";
     cin >> k;
@@ -47,9 +52,7 @@ int main()
     }
 
     cout << "After rotation: ";
-    for (int i{}; i < size; ++i)
-        cout << array[i] << " ";
-    cout << endl;
+    print(array, size);
 
     delete[] array;
     return 0;
