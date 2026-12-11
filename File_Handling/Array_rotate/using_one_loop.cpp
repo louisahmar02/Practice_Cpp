@@ -1,52 +1,67 @@
-
 #include<iostream>
 using namespace std;
-void first(int* arr, int size, int count) ;
-void reverse(int* arr, int size, int count) ;
-void print(int* arr, int size);
+void right_reverse(int* arr, int count, int size);
+void left_reverse(int* arr, int count, int size);
+void reverse(int* , int ) ;
+void print(int* , int );
 int main(){
-    int arr[11]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11};
-    int size = sizeof(arr) / sizeof(arr[0]);
-    print(arr, size);
     int count;
+     cout << "Please enter the count for the rotation: ";
     cin >> count;
     while(count!=0){
-
-    int arr[11]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11};
+    int arr[10]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
     int size = sizeof(arr) / sizeof(arr[0]);
+    print(arr, size);
 
-    cout << "Please enter the count for the rotation: ";
-    if(count >= size)
+    if(count > size)
     count = count % size;
     cout << "count: " << count << endl;
-    if(count > size/2)
-    reverse(arr, size, count);
-    else
-    first(arr, size, count);
-    print(arr, size);
+    reverse(arr, size);
+     print(arr,size);
+    
+    left_reverse(arr, count, size);
+     print(arr,size);
+    
+    right_reverse(arr, count, size);
+    print(arr,size);
+     cout << "Please enter the count for the rotation: ";
     cin >> count;
     }
     return 0;
 }
-void first(int* arr, int size, int count){
-    for(int i{}; i < count; ++i){
+void right_reverse(int* arr, int count, int size){
+    int x = (size -count)/2;
+    int i{count}, c{};
+    while(x--){
         int temp = arr[i];
-        arr[i] = arr[size-count+i];
-        arr[size-count+i] = temp;
+        arr[i] = arr[size-1-c];
+        arr[size-1-c] = temp;
+        // cout << "enter c:  " << c << " " << temp << " " << arr[i] << endl;
+
+        ++c;
+        ++i;
+
     }
+    // cout << count << " " << size << " " << x << " " << i << endl;
 }
 
-void reverse(int* arr, int size, int count){
-    int start = 0;
-    int end = size - 1;
-    while (start < end) {
-        int temp = arr[start];
-        arr[start] = arr[end];
-        arr[end] = temp;
-        start++;
-        end--;
+void left_reverse(int* arr, int count, int size){
+    int x = count/2;
+    int i{};
+    while(x--){
+        int temp = arr[i];
+        arr[i] = arr[count-1-i];
+        arr[count-1-i] = temp;
+        ++i;
     }
-    first(arr, size,size - count);
+    
+}
+void reverse(int* arr, int size){
+    for(int i{}; i < size/2; ++i){
+        int temp = arr[i];
+        arr[i] = arr[size-1-i];
+        arr[size-1-i] = temp;
+    }
 }
 
 void print(int* arr, int size){
@@ -56,3 +71,35 @@ void print(int* arr, int size){
     }
     cout << endl;
 }
+
+/*Please enter the count for the rotation: 5
+Array contents: 1 2 3 4 5 6 7 8 9 10 
+count: 5
+Array contents: 10 9 8 7 6 5 4 3 2 1 
+Array contents: 6 7 8 9 10 5 4 3 2 1 
+Array contents: 6 7 8 9 10 1 2 3 4 5 
+Please enter the count for the rotation: 7
+Array contents: 1 2 3 4 5 6 7 8 9 10 
+count: 7
+Array contents: 10 9 8 7 6 5 4 3 2 1 
+Array contents: 4 5 6 7 8 9 10 3 2 1 
+Array contents: 4 5 6 7 8 9 10 1 2 3 
+Please enter the count for the rotation: 15
+Array contents: 1 2 3 4 5 6 7 8 9 10 
+count: 5
+Array contents: 10 9 8 7 6 5 4 3 2 1 
+Array contents: 6 7 8 9 10 5 4 3 2 1 
+Array contents: 6 7 8 9 10 1 2 3 4 5 
+Please enter the count for the rotation: 12
+Array contents: 1 2 3 4 5 6 7 8 9 10 
+count: 2
+Array contents: 10 9 8 7 6 5 4 3 2 1 
+Array contents: 9 10 8 7 6 5 4 3 2 1 
+Array contents: 9 10 1 2 3 4 5 6 7 8 
+Please enter the count for the rotation: 99
+Array contents: 1 2 3 4 5 6 7 8 9 10 
+count: 9
+Array contents: 10 9 8 7 6 5 4 3 2 1 
+Array contents: 2 3 4 5 6 7 8 9 10 1 
+Array contents: 2 3 4 5 6 7 8 9 10 1 
+Please enter the count for the rotation: */
