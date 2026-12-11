@@ -41,3 +41,6 @@ void rotate(int *array, const int size, int k){
         array[size - 1] = temp;
     }
 }
+//Array contents: 1 2 3 4 5 6 7 8 9 10 11 
+// How many times to rotate the array: 8
+//0: Array contents: 9 10 11 1 2 3 4 5 6 7 8 

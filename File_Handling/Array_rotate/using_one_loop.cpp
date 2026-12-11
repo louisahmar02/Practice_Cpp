@@ -1,65 +1,58 @@
-#include <iostream>
+
+#include<iostream>
 using namespace std;
+void first(int* arr, int size, int count) ;
+void reverse(int* arr, int size, int count) ;
+void print(int* arr, int size);
+int main(){
+    int arr[11]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11};
+    int size = sizeof(arr) / sizeof(arr[0]);
+    print(arr, size);
+    int count;
+    cin >> count;
+    while(count!=0){
 
-void print(const int *array, const int size)
-{
-    cout << "Array contents: ";
-    for (int i{}; i < size; ++i)
-        cout << array[i] << " ";
-    cout << endl;
-}
+    int arr[11]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11};
+    int size = sizeof(arr) / sizeof(arr[0]);
 
-// Rotate left by k positions using only ONE loop (with temporary array)
-void rotate(int *array, const int size, int k)
-{
-    if (size == 0)
-        return;
-
-    k = k % size;               // handle k >= size
-    if (k == 0)
-        return;
-
-    int *temp = new int[size];
-
-    // Single loop that places every element in its new position
-    for (int i{}; i < size; ++i)
-    {
-        // New index after left rotation by k
-        int newIndex = (i - k + size) % size;
-        temp[newIndex] = array[i];
+    cout << "Please enter the count for the rotation: ";
+    if(count >= size)
+    count = count % size;
+    cout << "count: " << count << endl;
+    if(count > size/2)
+    reverse(arr, size, count);
+    else
+    first(arr, size, count);
+    print(arr, size);
+    cin >> count;
     }
-
-    // Copy back
-    for (int i{}; i < size; ++i)
-        array[i] = temp[i];
-
-    delete[] temp;
+    return 0;
+}
+void first(int* arr, int size, int count){
+    for(int i{}; i < count; ++i){
+        int temp = arr[i];
+        arr[i] = arr[size-count+i];
+        arr[size-count+i] = temp;
+    }
 }
 
-int main()
-{
-    int k{};
-    int size{};
+void reverse(int* arr, int size, int count){
+    int start = 0;
+    int end = size - 1;
+    while (start < end) {
+        int temp = arr[start];
+        arr[start] = arr[end];
+        arr[end] = temp;
+        start++;
+        end--;
+    }
+    first(arr, size,size - count);
+}
 
-    cout << "Enter the array size: ";
-    cin >> size;
-
-    int *array = new int[size];
-
-    cout << "Please enter the array elements: ";
-    for (int i{}; i < size; ++i)
-        cin >> array[i];
-
-    print(array, size);
-
-    cout << "How many times to rotate the array (left): ";
-    cin >> k;
-
-    rotate(array, size, k);
-
-    cout << "After rotation: ";
-    print(array, size);
-
-    delete[] array;
-    return 0;
+void print(int* arr, int size){
+    cout << "Array contents: ";
+    for(int i{}; i < size; ++i){
+        cout << arr[i] << " " ;
+    }
+    cout << endl;
 }
