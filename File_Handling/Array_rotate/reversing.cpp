@@ -28,10 +28,10 @@ int main(){
         reverse(arr, size);          // Step 1: Reverse the whole array
         print(arr, size);
 
-        left_reverse(arr, count, size);  // Step 2: Reverse the left part (0 to count-1)
+        left_reverse(arr, count, size);  
         print(arr, size);
 
-        right_reverse(arr, count, size); // Step 3: Reverse the right part (count to size-1)
+        right_reverse(arr, count, size); 
         print(arr, size);
 
         cout << "Please enter the count for the rotation: ";
@@ -40,7 +40,6 @@ int main(){
     return 0;
 }
 
-// Reverses the right portion of the array (from index 'count' to end)
 void right_reverse(int* arr, int count, int size){
     int x = (size - count) / 2;   // Number of swaps needed
     int i{count}, c{};
