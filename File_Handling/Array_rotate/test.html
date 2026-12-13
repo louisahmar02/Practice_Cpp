@@ -1,0 +1,159 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[your name] | [your skill]</title>
+<meta name="description" content="Portfolio of [your name], a [your skill] who helps [who you help].">
+<style>
+  :root {
+    --main: #1F3A5F;
+    --bg: #F7F4EE;
+    --accent: #C8553D;
+    --text: #1F3A5F;
+    --card: #FFFFFF;
+    --line: rgba(31, 58, 95, 0.18);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+  }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 1.25rem; }
+  header {
+    background: var(--main);
+    color: var(--bg);
+    padding: 2.5rem 0 2rem;
+  }
+  header h1 { margin: 0 0 0.25rem; font-size: 2rem; line-height: 1.2; }
+  header p { margin: 0; font-size: 1.15rem; opacity: 0.95; }
+  .intro { padding: 2rem 0 0.5rem; font-size: 1.25rem; font-weight: 600; }
+  section { padding: 1.75rem 0; }
+  h2 { margin: 0 0 1rem; font-size: 1.5rem; color: var(--main); }
+  h3 { margin: 0 0 0.35rem; font-size: 1.15rem; color: var(--main); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 1.1rem 1.15rem;
+    margin-bottom: 0.9rem;
+  }
+  .card p { margin: 0; }
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-decoration: none;
+    border: 0;
+    border-radius: 10px;
+    padding: 0.85rem 1.4rem;
+    min-height: 48px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn:focus-visible, a:focus-visible { outline: 3px solid var(--main); outline-offset: 3px; }
+  .contact-line { margin: 0 0 1rem; word-break: break-word; }
+  .contact-line a { color: var(--main); font-weight: 600; }
+  .status { margin: 0.75rem 0 0; min-height: 1.5em; font-size: 0.95rem; }
+  footer {
+    background: var(--main);
+    color: var(--bg);
+    text-align: center;
+    padding: 1.5rem 1.25rem;
+    margin-top: 1.5rem;
+  }
+  footer p { margin: 0; }
+  @media (min-width: 700px) {
+    header h1 { font-size: 2.6rem; }
+    body { font-size: 1.125rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>[your name]</h1>
+    <p>[your skill]</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="intro">I’m a [your skill] who helps [who you help].</p>
+
+  <section id="services" aria-labelledby="services-title">
+    <h2 id="services-title">Services</h2>
+    <div class="card">
+      <h3>[service 1]</h3>
+      <p>[Sentence one describing service 1.] [Sentence two describing service 1.]</p>
+    </div>
+    <div class="card">
+      <h3>[service 2]</h3>
+      <p>[Sentence one describing service 2.] [Sentence two describing service 2.]</p>
+    </div>
+    <div class="card">
+      <h3>[service 3]</h3>
+      <p>[Sentence one describing service 3.] [Sentence two describing service 3.]</p>
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="work-title">
+    <h2 id="work-title">Samples of my work</h2>
+    <div class="card">
+      <h3>[what you made, sample 1]</h3>
+      <p>Made for [who it was for, sample 1].</p>
+    </div>
+    <div class="card">
+      <h3>[what you made, sample 2]</h3>
+      <p>Made for [who it was for, sample 2].</p>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Work with me</h2>
+    <p class="contact-line">Email or link: <a id="contact-link" href="mailto:[work email]">[work email or link]</a></p>
+    <button class="btn" id="copy-btn" type="button">Copy contact</button>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </section>
+</main>
+
+<footer>
+  <p>Made by [your name]</p>
+</footer>
+
+<script>
+  (function () {
+    var btn = document.getElementById('copy-btn');
+    var link = document.getElementById('contact-link');
+    var status = document.getElementById('status');
+
+    function say(msg) {
+      status.textContent = msg;
+      setTimeout(function () { status.textContent = ''; }, 3000);
+    }
+
+    btn.addEventListener('click', function () {
+      var text = link.textContent.trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          function () { say('Copied: ' + text); },
+          function () { say('Could not copy. Please select the text above.'); }
+        );
+      } else {
+        say('Copy is not available here. Please select the text above.');
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>
+```
